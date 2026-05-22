@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ROFY - Hacker Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#000;
+    overflow-x:hidden;
+    color:white;
+}
+
+/* ========================= */
+/* HACKER BACKGROUND */
+/* ========================= */
+
+#webCanvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+    background:
+    radial-gradient(circle at center,#111 0%,#000 70%);
+    filter:contrast(120%) brightness(110%);
+}
+
+.scanline{
+    position:fixed;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+    background:linear-gradient(
+        transparent 0%,
+        rgba(255,50,50,0.04) 50%,
+        transparent 100%
+    );
+    background-size:100% 8px;
+    animation:scan 8s linear infinite;
+}
+
+@keyframes scan{
+    from{transform:translateY(-100%)}
+    to{transform:translateY(100%)}
+}
+
+/* ========================= */
+/* NAVBAR */
+/* ========================= */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,50,50,0.2);
+}
+
+.logo{
+    font-size:32px;
+    font-weight:900;
+    color:#ff3232;
+    letter-spacing:4px;
+    text-shadow:0 0 20px rgba(255,50,50,0.8);
+}
+
+.nav-links{
+    display:flex;
+    gap:35px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+    position:relative;
+    transition:0.3s;
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0;
+    height:2px;
+    background:#ff3232;
+    transition:0.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.nav-links a:hover{
+    color:#ff3232;
+}
+
+/* ========================= */
+/* HERO */
+/* ========================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:150px 30px 100px;
+    position:relative;
+    z-index:5;
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.profile-pic{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    border:4px solid #ff3232;
+    object-fit:cover;
+    margin-bottom:35px;
+    animation:float 4s ease-in-out infinite;
+    box-shadow:
+    0 0 20px rgba(255,50,50,0.5),
+    0 0 60px rgba(255,50,50,0.3);
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-20px)}
+}
+
+.hero h1{
+    font-size:70px;
+    font-weight:900;
+    color:#ff3232;
+    text-shadow:0 0 30px rgba(255,50,50,0.8);
+}
+
+.subtitle{
+    margin-top:10px;
+    color:#aaa;
+    font-size:22px;
+}
+
+.typing-text{
+    color:#ff3232;
+    font-size:28px;
+    margin:35px 0;
+    min-height:40px;
+    font-weight:700;
+}
+
+.cta-btn{
+    display:inline-block;
+    padding:15px 40px;
+    border-radius:8px;
+    text-decoration:none;
+    color:white;
+    font-weight:700;
+    background:linear-gradient(135deg,#ff3232,#ff6666);
+    box-shadow:0 0 30px rgba(255,50,50,0.5);
+    transition:0.4s;
+}
+
+.cta-btn:hover{
+    transform:translateY(-5px) scale(1.03);
+    box-shadow:0 0 60px rgba(255,50,50,0.8);
+}
+
+/* ========================= */
+/* SECTION */
+/* ========================= */
+
+section{
+    position:relative;
+    z-index:5;
+    padding:100px 60px;
+}
+
+.section-title{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:60px;
+    color:#ff3232;
+    text-shadow:0 0 20px rgba(255,50,50,0.5);
+}
+
+/* ========================= */
+/* ABOUT */
+/* ========================= */
+
+.about-box{
+    max-width:850px;
+    margin:auto;
+    padding:40px;
+    background:rgba(255,50,50,0.05);
+    border:1px solid rgba(255,50,50,0.2);
+    border-radius:20px;
+    line-height:1.9;
+    color:#ccc;
+    backdrop-filter:blur(10px);
+}
+
+/* ========================= */
+/* SERVICES */
+/* ========================= */
+
+.services-grid,
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:35px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.card{
+    background:rgba(255,50,50,0.05);
+    border:1px solid rgba(255,50,50,0.15);
+    padding:40px 30px;
+    border-radius:20px;
+    transition:0.4s;
+    backdrop-filter:blur(10px);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color:#ff3232;
+    box-shadow:0 0 40px rgba(255,50,50,0.3);
+}
+
+.card i{
+    font-size:55px;
+    margin-bottom:20px;
+    color:#ff3232;
+}
+
+.card h3{
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#bbb;
+    line-height:1.7;
+}
+
+/* ========================= */
+/* SKILLS */
+/* ========================= */
+
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:20px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.skill{
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    background:rgba(255,50,50,0.05);
+    border:1px solid rgba(255,50,50,0.15);
+    transition:0.3s;
+}
+
+.skill:hover{
+    background:rgba(255,50,50,0.15);
+    transform:translateY(-5px);
+}
+
+.skill h4{
+    color:#ff3232;
+}
+
+/* ========================= */
+/* PROJECT */
+/* ========================= */
+
+.project-image{
+    height:200px;
+    border-radius:15px;
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:70px;
+    background:linear-gradient(135deg,rgba(255,50,50,0.2),rgba(255,50,50,0.05));
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+}
+
+.tags span{
+    padding:8px 14px;
+    border-radius:30px;
+    background:rgba(255,50,50,0.15);
+    color:#ff3232;
+    font-size:12px;
+    font-weight:600;
+}
+
+/* ========================= */
+/* CONTACT */
+/* ========================= */
+
+form{
+    max-width:700px;
+    margin:auto;
+}
+
+.input-group{
+    margin-bottom:25px;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,50,50,0.05);
+    border:1px solid rgba(255,50,50,0.2);
+    color:white;
+    font-family:'Poppins',sans-serif;
+}
+
+textarea{
+    min-height:140px;
+    resize:vertical;
+}
+
+input:focus,
+textarea:focus{
+    outline:none;
+    border-color:#ff3232;
+    box-shadow:0 0 20px rgba(255,50,50,0.3);
+}
+
+.submit-btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#ff3232,#ff6666);
+    color:white;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 30px rgba(255,50,50,0.5);
+}
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+
+footer{
+    position:relative;
+    z-index:5;
+    text-align:center;
+    padding:50px 20px;
+    border-top:1px solid rgba(255,50,50,0.15);
+}
+
+.socials{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-bottom:20px;
+}
+
+.socials a{
+    color:#ff3232;
+    font-size:28px;
+    transition:0.3s;
+}
+
+.socials a:hover{
+    transform:scale(1.2);
+    text-shadow:0 0 20px rgba(255,50,50,0.8);
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media(max-width:768px){
+
+nav{
+    flex-direction:column;
+    gap:20px;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:48px;
+}
+
+.typing-text{
+    font-size:22px;
+}
+
+section{
+    padding:80px 25px;
+}
+
+.nav-links{
+    gap:18px;
+}
+
+.profile-pic{
+    width:170px;
+    height:170px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="webCanvas"></canvas>
+<div class="scanline"></div>
+
+<nav>
+    <div class="logo">ROFY</div>
+
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+
+        <img src="tutik.jpg" class="profile-pic" onerror="this.style.display='none'">
+
+        <h1>ROFY</h1>
+        <p class="subtitle">King Of Web Development</p>
+
+        <div class="typing-text" id="typing"></div>
+
+        <a href="#contact" class="cta-btn">Get In Touch</a>
+
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-box">
+        <p>
+            I build futuristic digital experiences with hacker aesthetics, modern UI design, and high-performance development.
+            Every project is crafted to dominate visually and technically.
+        </p>
+
+        <br>
+
+        <p>
+            Combining creativity, code, motion effects, and interactive systems, I create websites that feel alive.
+        </p>
+    </div>
+</section>
+
+<section id="services">
+    <h2 class="section-title">Services</h2>
+
+    <div class="services-grid">
+
+        <div class="card">
+            <i class="fas fa-code"></i>
+            <h3>Web Development</h3>
+            <p>Modern responsive websites with smooth animations and premium performance.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-palette"></i>
+            <h3>UI / UX Design</h3>
+            <p>Futuristic interface design that attracts users and increases engagement.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-rocket"></i>
+            <h3>Optimization</h3>
+            <p>Lightning fast websites optimized for all devices and modern SEO standards.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">Tech Stack</h2>
+
+    <div class="skills-grid">
+        <div class="skill"><h4>HTML5</h4></div>
+        <div class="skill"><h4>CSS3</h4></div>
+        <div class="skill"><h4>JavaScript</h4></div>
+        <div class="skill"><h4>React</h4></div>
+        <div class="skill"><h4>NodeJS</h4></div>
+        <div class="skill"><h4>MongoDB</h4></div>
+        <div class="skill"><h4>MySQL</h4></div>
+        <div class="skill"><h4>PHP</h4></div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">Projects</h2>
+
+    <div class="projects-grid">
+
+        <div class="card">
+            <div class="project-image">🛒</div>
+            <h3>E-Commerce Empire</h3>
+            <p>Premium online store with futuristic UI and blazing performance.</p>
+
+            <div class="tags">
+                <span>React</span>
+                <span>NodeJS</span>
+                <span>MongoDB</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="project-image">📱</div>
+            <h3>Mobile App</h3>
+            <p>Cross-platform applications with smooth user experience and clean design.</p>
+
+            <div class="tags">
+                <span>React Native</span>
+                <span>Firebase</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="project-image">💻</div>
+            <h3>Corporate System</h3>
+            <p>Enterprise-level websites and dashboards with security-focused architecture.</p>
+
+            <div class="tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Contact Me</h2>
+
+    <form onsubmit="sendMessage(event)">
+
+        <div class="input-group">
+            <input type="text" placeholder="Your Name" required>
+        </div>
+
+        <div class="input-group">
+            <input type="email" placeholder="Your Email" required>
+        </div>
+
+        <div class="input-group">
+            <textarea placeholder="Your Message" required></textarea>
+        </div>
+
+        <button class="submit-btn">Send Message</button>
+
+    </form>
+</section>
+
+<footer>
+
+    <div class="socials">
+        <a href="https://wa.me/6282275528864" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-discord"></i></a>
+    </div>
+
+    <p>© 2026 ROFY - All Rights Reserved</p>
+
+</footer>
+
+<script>
+
+// =========================
+// HACKER SPIDER WEB EFFECT
+// =========================
+
+const canvas = document.getElementById('webCanvas');
+const ctx = canvas.getContext('2d');
+
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let particles = [];
+
+const mouse = {
+    x:null,
+    y:null,
+    radius:180
+};
+
+window.addEventListener('mousemove',e=>{
+    mouse.x = e.x;
+    mouse.y = e.y;
+});
+
+window.addEventListener('resize',()=>{
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    init();
+});
+
+class Particle{
+    constructor(x,y,dx,dy,size){
+        this.x=x;
+        this.y=y;
+        this.dx=dx;
+        this.dy=dy;
+        this.size=size;
+    }
+
+    draw(){
+        ctx.beginPath();
+        ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+        ctx.fillStyle='#ff3232';
+        ctx.shadowColor='#ff3232';
+        ctx.shadowBlur=15;
+        ctx.fill();
+    }
+
+    update(){
+
+        if(this.x > canvas.width || this.x < 0){
+            this.dx = -this.dx;
+        }
+
+        if(this.y > canvas.height || this.y < 0){
+            this.dy = -this.dy;
+        }
+
+        let dx = mouse.x - this.x;
+        let dy = mouse.y - this.y;
+
+        let distance = Math.sqrt(dx*dx + dy*dy);
+
+        if(distance < mouse.radius){
+            this.x -= dx / 20;
+            this.y -= dy / 20;
+        }
+
+        this.x += this.dx;
+        this.y += this.dy;
+
+        this.draw();
+    }
+}
+
+function init(){
+
+    particles=[];
+
+    let total = (canvas.width * canvas.height) / 9000;
+
+    for(let i=0;i<total;i++){
+
+        let size = Math.random()*2+1;
+        let x = Math.random()*canvas.width;
+        let y = Math.random()*canvas.height;
+
+        let dx = (Math.random()-0.5)*1;
+        let dy = (Math.random()-0.5)*1;
+
+        particles.push(new Particle(x,y,dx,dy,size));
+    }
+}
+
+function connect(){
+
+    for(let a=0;a<particles.length;a++){
+
+        for(let b=a;b<particles.length;b++){
+
+            let dx = particles[a].x - particles[b].x;
+            let dy = particles[a].y - particles[b].y;
+
+            let distance = dx*dx + dy*dy;
+
+            if(distance < 15000){
+
+                let opacity = 1 - distance / 15000;
+
+                ctx.strokeStyle = `rgba(255,50,50,${opacity})`;
+                ctx.lineWidth = 1;
+
+                ctx.beginPath();
+                ctx.moveTo(particles[a].x,particles[a].y);
+                ctx.lineTo(particles[b].x,particles[b].y);
+                ctx.stroke();
+            }
+        }
+    }
+}
+
+// MATRIX RAIN
+
+const letters = '01';
+
+function matrixRain(){
+
+    for(let i=0;i<5;i++){
+
+        ctx.fillStyle='rgba(255,50,50,0.08)';
+        ctx.font=`${Math.random()*18+10}px monospace`;
+
+        let text = letters[Math.floor(Math.random()*letters.length)];
+
+        ctx.fillText(
+            text,
+            Math.random()*canvas.width,
+            Math.random()*canvas.height
+        );
+    }
+}
+
+// ENERGY RING
+
+function energyRing(){
+
+    let time = Date.now()*0.002;
+
+    ctx.beginPath();
+
+    ctx.arc(
+        canvas.width/2,
+        canvas.height/2,
+        180 + Math.sin(time)*20,
+        0,
+        Math.PI*2
+    );
+
+    ctx.strokeStyle='rgba(255,50,50,0.06)';
+    ctx.lineWidth=2;
+    ctx.stroke();
+}
+
+function animate(){
+
+    requestAnimationFrame(animate);
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle='rgba(0,0,0,0.2)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>p.update());
+
+    connect();
+    matrixRain();
+    energyRing();
+}
+
+init();
+animate();
+
+// =========================
+// TYPING EFFECT
+// =========================
+
+const typing = document.getElementById('typing');
+
+const texts = [
+    'Full Stack Developer',
+    'UI / UX Designer',
+    'JavaScript Specialist',
+    'Cyber Interface Creator',
+    'Hacker Style Developer'
+];
+
+let index = 0;
+let char = 0;
+let deleting = false;
+
+function typeEffect(){
+
+    let current = texts[index];
+
+    if(deleting){
+        typing.textContent = current.substring(0,char--);
+    }else{
+        typing.textContent = current.substring(0,char++);
+    }
+
+    let speed = deleting ? 50 : 100;
+
+    if(!deleting && char === current.length){
+        deleting = true;
+        speed = 1500;
+    }
+
+    if(deleting && char === 0){
+        deleting = false;
+        index = (index+1)%texts.length;
+    }
+
+    setTimeout(typeEffect,speed);
+}
+
+typeEffect();
+
+// =========================
+// CONTACT BUTTON EFFECT
+// =========================
+
+function sendMessage(e){
+
+    e.preventDefault();
+
+    const btn = document.querySelector('.submit-btn');
+
+    btn.innerHTML = 'Message Sent ⚡';
+
+    setTimeout(()=>{
+        btn.innerHTML = 'Send Message';
+    },3000);
+
+    e.target.reset();
+}
+
+</script>
+
+</body>
+</html>
